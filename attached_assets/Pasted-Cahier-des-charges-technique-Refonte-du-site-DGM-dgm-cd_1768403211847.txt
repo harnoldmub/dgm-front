@@ -1,0 +1,257 @@
+Cahier des charges technique — Refonte du site DGM (dgm.cd)
+1) Objectifs du projet
+
+Refaire le site DGM en moderne, mobile-first, rapide, accessible.
+
+Mettre en avant : missions, services, informations utiles, actualités, contact, et lien e-Visa.
+
+Rendre le site fiable (UX claire, pages stables, liens non cassés).
+
+2) Identité visuelle (base)
+
+Couleur primaire (CTA / liens / éléments clés) : #3774b6
+
+Style : institutionnel moderne, sobre, grandes marges, typographie lisible.
+
+Iconographie : style outline (Lucide/Heroicons).
+
+Palette conseillée :
+
+Primary: #3774b6
+
+Primary dark: #1f4f8b
+
+Background: #f6f8fb
+
+Text: #1b1f24
+
+Muted text: #5b6675
+
+Success: #16a34a
+
+Warning: #f59e0b
+
+Error: #dc2626
+
+Typo (web-safe moderne) :
+
+Titres: Inter / Poppins
+
+Texte: Inter / Roboto
+
+3) Plan du site (IA) proposé
+Menu principal (Header)
+
+Accueil
+
+À propos
+
+Services (nouveau)
+
+Actualités
+
+e-Visa (lien externe vers evisa.gouv.cd)
+
+Contact
+
+Footer
+
+À propos de la DGM (snippet)
+
+Contacts (adresse, téléphones, email)
+
+Liens : Mentions légales / Politique de confidentialité / Plan du site
+
+⚠️ Sur le site actuel, Politique de confidentialité pointe vers une URL 404 (à corriger dans la refonte).
+
+4) Pages à produire + contenu exact à intégrer
+4.1 Accueil (/)
+Sections (ordre recommandé)
+
+1) Hero
+
+Titre : Site officiel de la Direction Générale de Migration
+
+Texte 1 :
+« Venez et revenez visiter la République Démocratique du Congo (RDC) par la grande porte accueillante de la Direction Générale de Migration (DGM). »
+
+Texte 2 :
+« La RDC est une destination ouverte pour beaucoup d'entrepreneurs, de touristes, grâce à la Direction Générale de Migration (DGM). »
+
+CTA primaire : Nous contacter
+
+CTA secondaire : e-Visa RDC (externe)
+
+2) Bloc “Notre rôle”
+
+Titre : NOTRE RÔLE
+
+Texte 1 :
+« La Direction Générale de Migration (DGM), joue un grand rôle pour faciliter l'entrée et la sortie harmonieuse de tous les nationaux et les étrangers. »
+
+Texte 2 :
+« La circulation des personnes et de leurs biens est une réalité incontournable. »
+
+3) Bloc institutionnel (Chef de l’État)
+
+Titre : Félix Antoine Tshisekedi Tshilombo
+
+Sous-titre : CHEF DE L'ÉTAT
+
+Citations :
+« Dans l’unité, dans l’amour, travaillons pour notre réussite collective.
+Rendons notre pays grand.
+C’est dans les moments des grands défis que les talents éclosent. »
+
+4) Derniers articles
+
+Carte article 1 : “A propos” (01 sept 2025)
+
+Carte article 2 : “Présentation de la DGM” (30 mars 2022)
+
+Carte article 3 : “Devise de la DGM” (30 mars 2022)
+
+5) CTA formulaire
+
+Titre : Gagné du temps en complétant votre formulaire en ligne !
+
+Bouton : Demande de formulaire
+
+⚠️ lien actuel 404 : /formulaire (à recréer ou rediriger).
+
+6) Devise (extrait)
+
+Titre : Notre devise
+
+Citation : « Courtoisie, Fermeté, Honnêteté »
+
+Puis les 3 blocs A/B/C avec les listes (voir page “Devise” ci-dessous).
+
+4.2 À propos (/a-propos)
+Contenu (reprendre tel quel)
+
+Intro
+« La Direction Générale de Migration (DGM) est un service public chargé de la gestion et du contrôle des mouvements migratoires sur le territoire de la République Démocratique du Congo. Elle veille à l’application de la politique migratoire de l’État et joue un rôle central dans la régulation des flux de personnes entrant et sortant du pays. »
+
+« Son action vise à garantir un équilibre entre la libre circulation des personnes, la sécurité nationale et le respect des engagements internationaux en matière de mobilité humaine. »
+
+Missions principales
+
+Contrôle migratoire : assurer la surveillance des frontières terrestres, aériennes et maritimes.
+
+Gestion administrative : délivrer les documents officiels relatifs à l’entrée, au séjour et à la sortie des étrangers et des nationaux.
+
+Lutte contre l’immigration irrégulière : prévenir et réprimer toute tentative d’entrée ou de séjour illégal.
+
+Protection et assistance : garantir le respect des droits fondamentaux des migrants conformément aux lois nationales et conventions internationales.
+
+Coopération internationale : collaborer avec les institutions régionales et mondiales en matière de migration, sécurité et mobilité.
+
+Organisation
+« La DGM comprend :
+
+Une administration centrale qui définit les politiques et stratégies.
+Des directions provinciales et antennes frontalières chargées de l’exécution sur le terrain.
+
+Des services spécialisés dans l’identification, la délivrance de documents, le suivi statistique et la sécurité migratoire. »
+
+Vision
+« Être une institution moderne et performante , capable de gérer efficacement les flux migratoires, tout en favorisant la mobilité régulière et sécurisée des personnes. »
+
+4.3 Présentation de la DGM (/presentation)
+
+À structurer en “accordéons” (plus lisible) :
+
+Sections/services listés (Police des Frontières, Police des Étrangers, Chancellerie, Études/Documentation/Informatique, Technique/Logistique/Transmission, Finances, RH & Formation)
+
+“26 Directions provinciales…”
+
+“Services rattachés près des Missions diplomatiques…”
+
+Pièce jointe PDF (décret) à conserver en téléchargement.
+
+4.4 Devise (/devise)
+
+Titre : Notre devise
+Citation : « Courtoisie, Fermeté, Honnêteté »
+
+Puis 3 sections :
+
+A. Courtoisie
+
+Liste à reprendre (politesse, image, abstention menaces/injures, impartialité…).
+
+B. Fermeté
+
+« Une détermination inflexible… »
+
+« Une aptitude à se faire respecter et obéir »
+
+C. Honnêteté
+
+Liste à reprendre (intégrité, pas corruption, pas monnayer info, pas percevoir sommes indues, pas faux documents…).
+
+4.5 Actualités (/actualites)
+
+Page liste + filtres (catégories)
+
+Pagination
+
+Cartes articles
+
+Actuellement, la liste visible contient 3 posts (A propos, Devise, Présentation).
+
+4.6 Contact (/contact)
+Formulaire
+
+Champs minimum :
+
+Nom complet
+
+Email
+
+Téléphone (optionnel)
+
+Nationalité (optionnel)
+
+Province / destination (dropdown)
+
+Sujet
+
+Message
+
+Le site actuel affiche une sélection pays très longue + province (à simplifier UX).
+
+Bloc coordonnées (à afficher sur toutes pages, footer + page contact)
+
+Adresse : 30, Boulevard du 30 Juin Fulton, Kinshasa-Gombe, Rép. Dem. du Congo
+
+Téléphone : +243 97 296 3195
+
+Téléphone : +243 84 030 4237
+
+Email : support@dgm.cd
+
+4.7 Pages légales (à créer)
+
+Politique de confidentialité (obligatoire)
+
+Mentions légales
+
+Accessibilité
+
+Cookies (si tracking)
+
+À noter : le lien “Politique de confidentialité” actuel renvoie 404.
+
+5) Exigences UI/UX (très important)
+
+Mobile-first (>= 60% du trafic probable)
+
+Navigation claire, CTA visibles
+
+Page “Services” en cartes (Visa / Séjour / Contrôle / Documents / FAQ)
+
+FAQ (questions fréquentes) pour réduire appels et emails
+
+Moteur de recherche (optionnel mais utile)

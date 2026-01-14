@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Layout } from "@/components/layout/layout";
 import { SEO } from "@/components/seo";
+import { VisaChecker } from "@/components/visa-checker";
 import heroImage from "@assets/slide-2_1768405119805.jpg";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         path="/"
       />
       <HeroSection />
+      <VisaChecker />
       <NotreRoleSection />
       <PresidentSection />
       <ArticlesSection />
@@ -163,22 +165,22 @@ function ArticlesSection() {
   const articles = [
     {
       id: 1,
-      title: "A propos",
-      date: "01 sept 2025",
-      excerpt: "Découvrez la Direction Générale de Migration et ses missions au service de la République Démocratique du Congo.",
-      slug: "a-propos",
+      title: "Nouveaux services en ligne",
+      date: "15 janv 2025",
+      excerpt: "La DGM modernise ses services avec le lancement de nouvelles fonctionnalités en ligne.",
+      slug: "services-en-ligne",
     },
     {
       id: 2,
-      title: "Présentation de la DGM",
-      date: "30 mars 2022",
-      excerpt: "Structure organisationnelle et services de la Direction Générale de Migration.",
-      slug: "presentation",
+      title: "Campagne de sensibilisation",
+      date: "10 janv 2025",
+      excerpt: "La DGM lance une campagne de sensibilisation sur les procédures de régularisation.",
+      slug: "campagne-sensibilisation",
     },
     {
       id: 3,
       title: "Devise de la DGM",
-      date: "30 mars 2022",
+      date: "12 janv 2025",
       excerpt: "Courtoisie, Fermeté, Honnêteté - Les valeurs fondamentales qui guident notre action.",
       slug: "devise",
     },

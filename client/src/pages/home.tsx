@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Layout } from "@/components/layout/layout";
 import { SEO } from "@/components/seo";
-import { VisaChecker } from "@/components/visa-checker";
 import heroImage from "@assets/slide-2_1768405119805.jpg";
 
 export default function Home() {
@@ -16,7 +15,6 @@ export default function Home() {
         path="/"
       />
       <HeroSection />
-      <VisaChecker />
       <NotreRoleSection />
       <PresidentSection />
       <ArticlesSection />

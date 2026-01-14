@@ -8,6 +8,7 @@ import dgmLogo from "@assets/dgm-logo_1768403220407.jpg";
 const navLinks = [
   { href: "/", label: "Accueil" },
   { href: "/a-propos", label: "À propos" },
+  { href: "/presentation", label: "Présentation" },
   { href: "/services", label: "Services" },
   { href: "/actualites", label: "Actualités" },
   { href: "/contact", label: "Contact" },

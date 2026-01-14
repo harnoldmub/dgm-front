@@ -70,6 +70,17 @@ Preferred communication style: Simple, everyday language.
 4. **French Language**: All user-facing content in French (primary audience is DRC)
 5. **Mobile-First**: Responsive design with Tailwind breakpoints
 
+### SEO Implementation
+- **Per-page metadata**: Each page has unique title, description, and canonical URL
+- **Component**: `client/src/components/seo.tsx` dynamically updates document head
+- **Open Graph & Twitter**: Meta tags for social sharing
+- **Sitemap & Robots**: `/sitemap.xml` and `/robots.txt` generated from API routes
+
+### Security Features
+- **Rate Limiting**: Contact API limited to 5 requests per minute per IP
+- **Zod Validation**: Server-side input validation on all API endpoints
+- **Session Security**: SESSION_SECRET environment variable for secure sessions
+
 ## External Dependencies
 
 ### Database

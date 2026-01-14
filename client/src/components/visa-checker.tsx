@@ -19,11 +19,15 @@ import {
 } from "@/components/ui/dialog";
 
 const VISA_EXEMPT_COUNTRIES = [
+  "Angola",
   "Burundi",
-  "République du Congo",
   "Congo-Brazzaville",
   "Rwanda",
+  "Zambie",
   "Zimbabwe",
+  "Tanzanie",
+  "Kenya",
+  "Ouganda",
 ];
 
 const ALL_COUNTRIES = [
@@ -49,16 +53,54 @@ const ALL_COUNTRIES = [
   "Yémen", "Zambie", "Zimbabwe"
 ];
 
+const DOCUMENT_TYPES = [
+  { value: "ordinary", label: "Passeport ordinaire" },
+  { value: "refugee", label: "Passeport réfugié ou apatride" },
+  { value: "diplomatic", label: "Passeport diplomatique" },
+  { value: "service", label: "Passeport de service ou mission" },
+  { value: "special", label: "Passeport spécial" },
+  { value: "official", label: "Passeport officiel" },
+  { value: "laissez-passer", label: "Laissez-passer des Nations Unies" },
+];
+
+const TRIP_PURPOSES = [
+  { value: "tourist", label: "Tourisme" },
+  { value: "business", label: "Affaires" },
+  { value: "event", label: "Événement" },
+  { value: "other", label: "Autre" },
+];
+
+const OTHER_VISAS = [
+  { value: "none", label: "Aucun" },
+  { value: "australia", label: "Visa Australie" },
+  { value: "canada", label: "Visa Canada" },
+  { value: "ireland", label: "Visa Irlande" },
+  { value: "japan", label: "Visa Japon" },
+  { value: "newzealand", label: "Visa Nouvelle-Zélande" },
+  { value: "norway", label: "Visa Norvège" },
+  { value: "schengen", label: "Visa Schengen" },
+  { value: "uk", label: "Visa Royaume-Uni" },
+  { value: "usa", label: "Visa États-Unis" },
+];
+
 export function VisaChecker() {
-  const [selectedCountry, setSelectedCountry] = useState<string>("");
+  const [nationality, setNationality] = useState<string>("");
+  const [residence, setResidence] = useState<string>("");
+  const [documentType, setDocumentType] = useState<string>("");
+  const [tripPurpose, setTripPurpose] = useState<string>("");
+  const [otherVisa, setOtherVisa] = useState<string>("");
   const [showResult, setShowResult] = useState(false);
   const [needsVisa, setNeedsVisa] = useState(false);
 
+  const isFormValid = nationality && residence && documentType && tripPurpose && otherVisa;
+
   const checkVisa = () => {
-    if (!selectedCountry) return;
+    if (!isFormValid) return;
+    
     const isExempt = VISA_EXEMPT_COUNTRIES.some(
-      country => country.toLowerCase() === selectedCountry.toLowerCase()
-    );
+      country => country.toLowerCase() === nationality.toLowerCase()
+    ) && documentType === "ordinary";
+    
     setNeedsVisa(!isExempt);
     setShowResult(true);
   };
@@ -79,16 +121,16 @@ export function VisaChecker() {
           </p>
         </div>
 
-        <Card className="max-w-3xl mx-auto">
+        <Card className="max-w-5xl mx-auto">
           <CardContent className="p-6 md:p-8">
-            <div className="flex flex-col md:flex-row gap-4 items-end">
-              <div className="flex-1 w-full">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+              <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Sélectionnez votre nationalité
+                  Nationalité / Citoyenneté <span className="text-destructive">*</span>
                 </label>
-                <Select value={selectedCountry} onValueChange={setSelectedCountry}>
+                <Select value={nationality} onValueChange={setNationality}>
                   <SelectTrigger className="w-full" data-testid="select-nationality">
-                    <SelectValue placeholder="Choisir un pays" />
+                    <SelectValue placeholder="Sélectionner un pays" />
                   </SelectTrigger>
                   <SelectContent>
                     {ALL_COUNTRIES.map((country) => (
@@ -99,15 +141,90 @@ export function VisaChecker() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button 
-                onClick={checkVisa} 
-                disabled={!selectedCountry}
-                className="gap-2 w-full md:w-auto"
-                data-testid="button-check-visa"
-              >
-                <Search className="h-4 w-4" />
-                Vérifier
-              </Button>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Pays de résidence <span className="text-destructive">*</span>
+                </label>
+                <Select value={residence} onValueChange={setResidence}>
+                  <SelectTrigger className="w-full" data-testid="select-residence">
+                    <SelectValue placeholder="Sélectionner un pays" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {ALL_COUNTRIES.map((country) => (
+                      <SelectItem key={country} value={country}>
+                        {country}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Type de document (Passeport) <span className="text-destructive">*</span>
+                </label>
+                <Select value={documentType} onValueChange={setDocumentType}>
+                  <SelectTrigger className="w-full" data-testid="select-document-type">
+                    <SelectValue placeholder="Sélectionner un type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {DOCUMENT_TYPES.map((type) => (
+                      <SelectItem key={type.value} value={type.value}>
+                        {type.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Motif du voyage <span className="text-destructive">*</span>
+                </label>
+                <Select value={tripPurpose} onValueChange={setTripPurpose}>
+                  <SelectTrigger className="w-full" data-testid="select-trip-purpose">
+                    <SelectValue placeholder="Sélectionner un motif" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {TRIP_PURPOSES.map((purpose) => (
+                      <SelectItem key={purpose.value} value={purpose.value}>
+                        {purpose.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Possédez-vous un autre visa valide ? <span className="text-destructive">*</span>
+                </label>
+                <Select value={otherVisa} onValueChange={setOtherVisa}>
+                  <SelectTrigger className="w-full" data-testid="select-other-visa">
+                    <SelectValue placeholder="Sélectionner" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {OTHER_VISAS.map((visa) => (
+                      <SelectItem key={visa.value} value={visa.value}>
+                        {visa.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex items-end">
+                <Button 
+                  onClick={checkVisa} 
+                  disabled={!isFormValid}
+                  className="gap-2 w-full h-10"
+                  data-testid="button-check-visa"
+                >
+                  <Search className="h-4 w-4" />
+                  Vérifier
+                </Button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-8 border-t border-border">
@@ -180,7 +297,7 @@ export function VisaChecker() {
         <Dialog open={showResult} onOpenChange={setShowResult}>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
+              <DialogTitle className="flex items-center gap-3">
                 {needsVisa ? (
                   <>
                     <div className="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center">
@@ -200,13 +317,17 @@ export function VisaChecker() {
               <DialogDescription className="pt-4">
                 {needsVisa ? (
                   <>
-                    Les ressortissants de <strong>{selectedCountry}</strong> ont besoin d'un visa pour entrer en République Démocratique du Congo.
+                    Les ressortissants de <strong>{nationality}</strong> ont besoin d'un visa pour entrer en République Démocratique du Congo.
                     <br /><br />
                     Vous pouvez faire votre demande de visa en ligne sur la plateforme e-Visa.
                   </>
                 ) : (
                   <>
-                    Bonne nouvelle ! Les ressortissants de <strong>{selectedCountry}</strong> sont exemptés de visa pour entrer en République Démocratique du Congo pour une durée de 90 jours.
+                    Bonne nouvelle ! Les ressortissants de <strong>{nationality}</strong> sont exemptés de visa pour entrer en République Démocratique du Congo pour une durée de 90 jours (passeport ordinaire, séjour court).
+                    <br /><br />
+                    <span className="text-sm text-muted-foreground">
+                      Cette exemption est liée aux accords régionaux (CEEAC / EAC / SADC).
+                    </span>
                   </>
                 )}
               </DialogDescription>
